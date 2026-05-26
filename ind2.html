@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статья</title>
+<style>
+body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.content { background: white; padding: 20px; flex: 3; }
+
+.sidebar { display: flex; flex-direction: column; gap: 20px; flex: 1; }
+
+.menu-section { background: #b8c9e0; border: 1px solid #8ba3c2; }
+
+.menu-header { background: #3c5a7d; color: white; padding: 10px; font-weight: bold; }
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+li { padding: 10px; border-top: 1px solid #8ba3c2; color: #444; font-size: 14px; }
+
+@media (min-width: 600px) and (max-width: 800px) {
+    .sidebar {
+        flex-direction: row;
+    }
+    .menu-section {
+        flex: 1;
+    }
+}
+
+@media (min-width: 801px) {
+    .container {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    .sidebar {
+        width: 250px;
+        flex: none;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+    <article class="content">
+        <h1>Introduction</h1>
+        <p>Lorem ipsum dolor sit amet.
+        Rerum repellendus nulla reprehenderit perferendis.
+        Possimus iste modi maiores amet?
+        Eius eligendi ex tempore deserunt!
+        Deleniti et eaque neque ducimus!
+        Tempore culpa cupiditate alias. Dolor?
+        Maiores beatae soluta esse natus.
+        Eum non quo accusantium sequi.
+        Rem, vel accusantium. Magni, repudiandae?
+        Distinctio nemo nesciunt vitae numquam!</p>
+        <h2>Additional Information</h2>
+        <p>Lorem ipsum dolor sit amet.
+        Ratione, sed. Quia, sint repellendus!
+        Ab aut similique adipisci accusantium.
+        Quis perferendis placeat quos officiis.
+        Recusandae sit deleniti nesciunt ratione.
+        Consequatur dolor repellendus id incidunt!
+        Corrupti doloribus consequuntur eveniet minus.
+        Eligendi possimus officia est eaque.
+        Sit illum officiis necessitatibus eveniet.
+        Tempore porro delectus cum. Facere?</p>
+        <p>Lorem ipsum dolor sit amet.
+        Facere accusantium iusto quia laborum.
+        Cumque necessitatibus dolorum id placeat?
+        Ipsam assumenda fugiat at est?
+        Dolor in odit distinctio obcaecati.</p>
+    </article>
+
+    <aside class="sidebar">
+        <div class="menu-section">
+            <div class="menu-header">Actions</div>
+            <ul>
+                <li>Integer ut magna cursus eros</li>
+                <li>Fusce imperdiet sapien a sem</li>
+                <li>Sed ac ligula in neque tincidunt</li>
+            </ul>
+        </div>
+        <div class="menu-section">
+            <div class="menu-header">Plans</div>
+            <ul>
+                <li>Morbi at diam suscipit mauris</li>
+                <li>Donec vel odio malesuada</li>
+            </ul>
+        </div>
+    </aside>
+</div>
+</body>
+</html>

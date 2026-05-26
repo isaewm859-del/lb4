@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOYAM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .header__logo {
+            height: 60px;
+            border-radius: 5px;
+        }
+
+        .nav {
+            display: flex;
+        }
+
+        .nav__list {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav__item {
+            margin-left: 20px;
+        }
+
+        .nav__link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+
+        .nav__link:hover {
+            background-color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .catalog {
+            padding: 20px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .catalog__title {
+            color: #2c3e50;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filter {
+            flex: 0 0 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .filter__title {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .filter__group {
+            margin-bottom: 20px;
+        }
+
+        .filter__label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .filter__input,
+        .filter__select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .filter__input:focus,
+        .filter__select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .filter__checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter__radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter__submit {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .filter__submit:hover {
+            background-color: #2980b9;
+            transform: scale(1.02);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .catalog-content {
+            flex: 1;
+        }
+
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: flex-start;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            width: calc(25% - 25px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .product-card__image {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .product-card__title {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .product-card__description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .product-card__price {
+            color: #e74c3c;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-card__button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .product-card__button:hover {
+            background-color: #2980b9;
+        }
+
+        .footer {
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+            border-top: 3px solid #3498db;
+        }
+
+        .footer__contact {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .footer__copyright {
+            color: #929292;
+            margin-bottom: 15px;
+        }
+
+        .footer__social {
+            color: #7f8c8d;
+        }
+
+        .footer__link {            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer__link:hover {
+            color: #1abc9c;
+        }
+
+        @media (max-width: 1200px) {
+            .product-card {
+                width: calc(33.333% - 25px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .product-card {
+                width: calc(50% - 25px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav__list {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .catalog {
+                flex-direction: column;
+            }
+
+            .filter {
+                margin-bottom: 20px;
+            }
+
+            .product-card {
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .catalog__title {
+                font-size: 24px;
+            }
+
+            .product-card__title {
+                font-size: 16px;
+            }
+
+            .product-card__price {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img
+            src="https://yt3.googleusercontent.com/XiyFBxWV6il_FUQXDEvFnb3---sew_TXZyghd2522QU8jxtet01Nf9gUnPHHObtFEv3Fv_jUaw=s900-c-k-c0x00ffffff-no-rj"
+            alt="Логотип"
+            class="header__logo"
+        >
+
+        <nav class="nav">
+            <ul class="nav__list">
+                <li class="nav__item"><a href="ind4.html" class="nav__link">Главная</a></li>
+                <li class="nav__item"><a href="ind4_katalog.html" class="nav__link">Каталог</a></li>
+                <li class="nav__item"><a href="#" class="nav__link">О нас</a></li>
+                <li class="nav__item"><a href="Kontact.html" class="nav__link">Контакты</a></li>
+                <li class="nav__item"><a href="#" class="nav__link">Корзина</a></li>
+                <li class="nav__item"><a href="info.html" class="nav__link">Доставка</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="catalog">
+        <h1 class="catalog__title">Каталог товаров</h1>
+
+        <aside class="filter">
+            <form class="filter__form" method="GET" action="#">
+                <h2 class="filter__title">Фильтр товаров</h2>
+
+                <div class="filter__group">
+                    <label class="filter__label">Категории</label>
+            <div class="filter__checkbox-group">
+                <label>
+                    <input type="checkbox" name="category" value="smartphones"> Смартфоны
+                </label>
+                <label>
+            <input type="checkbox" name="category" value="tablets"> Планшеты
+                </label>
+                <label>
+            <input type="checkbox" name="category" value="headphones"> Наушники
+                </label>
+            </div>
+        </div>
+
+        <div class="filter__group">
+            <label class="filter__label">Производитель</label>
+            <div class="filter__radio-group">
+                <label>
+            <input type="radio" name="brand" value="apple"> Apple
+                </label>
+                <label>
+            <input type="radio" name="brand" value="samsung"> Samsung
+                </label>
+                <label>
+            <input type="radio" name="brand" value="xiaomi"> Xiaomi
+                </label>
+                <label>
+            <input type="radio" name="brand" value="tecno"> TECNO
+                </label>
+                <label>
+            <input type="radio" name="brand" value="other"> Другие
+                </label>
+            </div>
+        </div>
+
+        <div class="filter__group">
+            <label for="sort" class="filter__label">Сортировка</label>
+            <select id="sort" name="sort" class="filter__select">
+                <option value="price_asc">По возрастанию цены</option>
+                <option value="price_desc">По убыванию цены</option>
+                <option value="name_asc">По названию (А-Я)</option>
+                <option value="name_desc">По названию (Я-А)</option>
+            </select>
+        </div>
+
+        <div class="filter__group">
+            <label class="filter__label">Цена, руб.</label>
+            <div style="display: flex; gap: 10px;">
+                <input type="number" name="min_price" placeholder="От" class="filter__input">
+                <input type="number" name="max_price" placeholder="До" class="filter__input">
+            </div>
+        </div>
+
+        <button type="submit" class="filter__submit">Применить фильтр</button>
+    </form>
+</aside>
+
+<section class="catalog-content">
+    <div class="products-grid">
+        <article class="product-card">
+            <img src="https://cdn.citilink.ru/KADPlcXsbM0hhMfFzGZM2I269CUJRcLR_Tm0PdfRXig/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/05cf9127-b9bd-4182-9bde-296476b4d179.jpg"
+                 alt="Смартфон TECNO Camon 40"
+                 class="product-card__image"
+            >
+            <a href="ind4_product.html"><h3 class="product-card__title">6.78" Смартфон TECNO Camon 40 8/256Gb, NFC, AMOLED, 120Гц</h3></a>
+            <p class="product-card__description">AMOLED‑дисплей с частотой обновления 120 Гц, мощный процессор Helio G100 Ultimate, аккумулятор 5200 мАч.</p>
+            <p class="product-card__price">16 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/6crsEsUasFu4owE69qtNG2lcN40EpI7cnX_fXca3xk0/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/f5158b3b-8d90-4e44-9a3f-772f3808e813.jpg"
+                alt="Смартфон Xiaomi Redmi A3x"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">6.78" Смартфон Xiaomi Redmi A3x 3/64Gb, IPS, 90Гц</h3>
+            <p class="product-card__description">IPS‑дисплей, процессор Unisoc T603, аккумулятор 5000 мАч, сканер отпечатка сбоку.</p>
+            <p class="product-card__price">4 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img src="https://cdn.citilink.ru/nrDhCrs6CnAfVw61VDkU1wTZRyKG4oWi0Cn8jdYi86U/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/4e49b4b8-f0c9-4dc0-80ba-571a599dad30.jpg"
+                alt="Смартфон TECNO Pova 7 Ultra 5G"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">6.67" Смартфон TECNO Pova 7 Ultra 5G 8/256Gb, AMOLED, 144Гц</h3>
+            <p class="product-card__description">AMOLED 1.5K‑дисплей, Dimensity 8350, аккумулятор 6000 мАч, камера 108 Мп.</p>
+            <p class="product-card__price">18 900 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/NAwj9b6UzrNFyzKMUkARXgQLKrl7JZl_yPf4Hzea0EY/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/96b3420f-d861-4a63-a0e1-42d19a7f352e.jpg"
+                alt="Смартфон Samsung Galaxy Z Fold 6"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">7.6" Смартфон Samsung Galaxy Z Fold 6 12/1Tb, NFC, AMOLED, 120Гц</h3>
+            <p class="product-card__description">Dynamic AMOLED 2X QXGA+, Snapdragon 8 Gen 3, защита IP68, камера 50 Мп.</p>
+            <p class="product-card__price">69 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/BBJ5RyNnMmbY6f0Xq9JKmjPq0Hx_NGOPtclVz0o4nFA/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/2158b6b1-db03-4ea0-9c9c-30a2380011f4.jpg"
+                alt="Смартфон Apple iPhone 15"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">6.1" Смартфон Apple iPhone 15 128Gb, NFC, OLED, 60Гц</h3>
+            <p class="product-card__description">Super Retina XDR дисплей, чип A16 Bionic, защита Ceramic Shield.</p>
+            <p class="product-card__price">79 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/3SOvlZz5NH3TbLd5Mf4pm34obkFAA3HBEUKks_S5S14/resizing_type:fit/gravity:sm/width:1200/height:750/plain/product-images/1253b5c7-245c-4e6f-9688-7a34452596f3.jpg"
+                alt="Смартфон Google Pixel 9"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">6.8" Смартфон GOOGLE Pixel 9 Pro XL 16/256Gb, NFC, OLED, 120Гц</h3>
+            <p class="product-card__description">OLED‑дисплей, чип Tensor G4, лучшая камера в своём классе.</p>
+            <p class="product-card__price">119 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/23AUcTzEQdD0Mgjgt5PXlTaX8G6hoT0B9oxc-LBO_uw/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/3ac5253b-dea5-42ae-aed7-beaf993e4960.jpg"
+                alt="Планшет Honor Pad 10"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">12.1" Планшет Honor Pad 10 8/128Gb, 5G, 2560 × 1600, 120Гц</h3>
+            <p class="product-card__description">IPS 2K, Snapdragon 7 Gen 3, 8‑ядерный, аккумулятор на 10 100 мАч.</p>
+            <p class="product-card__price">29 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/9Arazg2qAS5surFrTHVFC2tvF_H2a1e_wgfA_gLDLyo/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/69f52c94-7a78-4b3d-a12d-53b15b55c15b.jpg"
+                alt="Наушники JBL Tune 520BT"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">Наушники JBL Tune 520BT, Bluetooth, накладные</h3>
+            <p class="product-card__description">Беспроводные, работают автономно до 57 ч, со встроенным микрофоном.</p>
+            <p class="product-card__price">3 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/evwUeXwVVcbOf_4xsO6EzPePiUyTw6TIVxod_0a2VpQ/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/acb9cb10-f2d6-42c1-af67-50966d359adc.jpg"
+                alt="Смартфон Смартфон INFINIX Hot 60i"
+                class="product-card__image"
+            >
+            <h3 class="product-card__title">6.7" Смартфон INFINIX Hot 60i 8/256Gb, NFC, IPS, 120Гц</h3>
+            <p class="product-card__description">Экран IPS LCD, Helio G81, камера 50 Мп.</p>
+            <p class="product-card__price">9 990 руб.</p>
+            <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+        <article class="product-card">
+            <img
+                src="https://cdn.citilink.ru/MV8qyZ4If7As55mdcoPjOV3-E_tAr9qWZJbu5pHZQzM/resizing_type:fit/gravity:sm/width:400/height:400/plain/product-images/4958dc7c-ab1d-4c0f-9c25-d5ccac824e81.jpg"
+                alt="Планшет TECNO MegaPad 11"
+                class="product-card__image"
+            >
+        <h3 class="product-card__title">10.95" Планшет TECNO MegaPad 11 T1101 8/256 GB</h3>
+        <p class="product-card__description">Экран IPS, Helio G99, Аккумулятор на 8000 мAч.</p>
+        <p class="product-card__price">19 990 руб.</p>
+        <button class="product-card__button">Добавить в корзину</button>
+        </article>
+
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="footer__contact">Контакты: +7 (999) 123-45-67, info@woyam.ru</div>
+    <div class="footer__copyright">© 2024 WOYAM. Все права защищены.</div>
+    <div class="footer__social">
+        Подписывайтесь на нас в социальных сетях:
+        <a href="#" class="footer__link">VK</a> |
+        <a href="#" class="footer__link">Telegram</a> |
+        <a href="#" class="footer__link">YouTube</a>
+    </div>
+</footer>
+</body>
+</html>

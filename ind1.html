@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка видео</title>
+    <style>
+body { background: #eee; font-family: sans-serif; padding: 20px; }
+
+.card {
+    background: white;
+    padding: 15px;
+    border: 1px solid #ccc;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.card__img {
+    width: 150px;
+    height: 100px;
+    background: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+}
+
+.card__info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.progress {
+    border: 1px solid #777;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+.fill { background: #cce; padding: 5px; width: 40%; }
+
+.card__btn {
+    background: #468;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .card__btn { width: 100%; }
+}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card__img">🔄</div>
+
+        <div class="card__info">
+            <div class="progress">
+                <span class="fill">UPLOADING 40%</span>
+                <span>About 23 min...</span>
+            </div>
+            <h3>Title of video</h3>
+            <p>Please keep this page open.</p>
+        </div>
+
+        <button class="card__btn">DONE</button>
+    </div>
+</body>
+</html>
